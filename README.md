@@ -14,6 +14,10 @@ Base stats alone do not predict type. The model scores about the same
 as guessing, because there are 15 types and only 151 Pokémon, and
 type is not determined by stats.
 
+
+![Feature importance](feature_importance.png)
+The six stats contribute almost equally, and none predicts type well on its own.
+
 ## Run
 pip install requests pandas scikit-learn
 python collect_data.py   (once)

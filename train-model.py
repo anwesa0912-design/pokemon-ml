@@ -3,6 +3,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import cross_val_score
+import matplotlib.pyplot as plt
 
 df = pd.read_csv("pokemon.csv")
 features = ["hp", "attack", "defense", "sp_attack", "sp_defense", "speed"]
@@ -25,3 +26,8 @@ print("Mean CV accuracy:", scores.mean().round(2))
 
 for name, imp in sorted(zip(features, model.feature_importances_), key=lambda t: -t[1]):
     print(name, round(imp, 2))
+
+imp = pd.Series(model.feature_importances_, index=X.columns)
+imp.sort_values().plot(kind="barh")
+plt.tight_layout()
+plt.savefig("feature_importance.png")
